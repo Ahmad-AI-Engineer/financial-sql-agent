@@ -1,9 +1,13 @@
 from langchain.agents import create_agent
 from langchain_openrouter import ChatOpenRouter
 from langgraph.checkpoint.memory import InMemorySaver
-from src.config import OPENROUTER_API_KEY, OPENROUTER_MODEL
+from src.config import OPENROUTER_API_KEY, OPENROUTER_MODEL, SCHEMA_PATH
 from src.tools import TOOLS
-from src.extract_schema import load_schema_text
+
+
+def load_schema_text() -> str:
+    """Load the database schema included in the agent's system prompt."""
+    return SCHEMA_PATH.read_text(encoding="utf-8")
 
 
 def build_system_prompt() -> str:

@@ -23,7 +23,7 @@ services:
 
   setup:
     build: .
-    command: ["sh", "-c", "python -m src.seed_data && python -m src.extract_schema"]
+    command: ["python", "-m", "src.setup_database"]
     environment:
       DB_HOST: postgres
       DB_PORT: 5432
